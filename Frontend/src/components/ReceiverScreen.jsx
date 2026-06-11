@@ -15,7 +15,6 @@ export default function ReceiverScreen({ socket, roomId, senderConnected }) {
     const handleMessage = (event) => {
       if (event.data instanceof Blob) {
         receivedChunksRef.current.push(event.data);
-
         receivedBytesRef.current += event.data.size;
 
         if (incomingFileRef.current) {
